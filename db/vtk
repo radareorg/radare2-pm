@@ -12,7 +12,7 @@ R2PM_INSTALL() {
 }
 
 R2PM_UNINSTALL() {
-	rm -f "${R2PM_BINDIR}/"*vtk*
+	rm -f "${R2PM_BINDIR}/"vtk-* "${R2PM_BINDIR}/"libvtk*
 }
 
 R2PM_END
