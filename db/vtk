@@ -5,18 +5,17 @@ R2PM_DESC "Vorland Toolkit"
 R2PM_DEPS v
 
 R2PM_INSTALL() {
-	${MAKE} shared
-	mkdir -p "${R2PM_BINDIR}" "${R2PM_LIBDIR}"
-	cp -f build/shared/* "${R2PM_BINDIR}" || exit 1
-	cp -f build/shared/libvtk* "${R2PM_LIBDIR}" || exit 1
+	${MAKE} install PREFIX="${R2PM_PREFIX}" || exit 1
+	ln -sf vtk "${R2PM_BINDIR}/vtk-desktop"
 }
 
 R2PM_UNINSTALL() {
 	for vtk_app in calc clock desktop files paint slides spreadsheet word; do
 		rm -f "${R2PM_BINDIR}/vtk-${vtk_app}" || exit 1
 	done
-	rm -f "${R2PM_BINDIR}/"libvtk*
+	rm -f "${R2PM_BINDIR}/vtk" "${R2PM_BINDIR}/libvtk.${R2_LIBEXT}" \
+		"${R2PM_LIBDIR}/libvtk.${R2_LIBEXT}" "${R2PM_PREFIX}/include/vtk.h" \
+		"${R2PM_LIBDIR}/pkgconfig/vtk.pc"
 }
 
 R2PM_END
-

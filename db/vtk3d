@@ -5,13 +5,15 @@ R2PM_DESC "Terminal 3D scene editor for VTK"
 R2PM_DEPS vtk
 
 R2PM_INSTALL() {
-	${MAKE} -C app/vtk3d shared VTK_DIR="${R2PM_GITDIR}/vtk" \
-		VTK_LIB_DIR="${R2PM_LIBDIR}" || exit 1
-	install -m 755 build/vtk3d-shared "${R2PM_BINDIR}/vtk3d" || exit 1
+	${MAKE} vtk-3d || exit 1
+	install -m 755 build/vtk-3d "build/vtk-3d.vtk-plugin.${R2_LIBEXT}" "${R2PM_BINDIR}/" || exit 1
+	install -m 644 build/vtk-3d.vtk-app "${R2PM_BINDIR}/" || exit 1
+	ln -sf vtk-3d "${R2PM_BINDIR}/vtk3d"
 }
 
 R2PM_UNINSTALL() {
-	rm -f "${R2PM_BINDIR}/vtk3d"
+	rm -f "${R2PM_BINDIR}/vtk3d" "${R2PM_BINDIR}/vtk-3d" \
+		"${R2PM_BINDIR}/vtk-3d.vtk-app" "${R2PM_BINDIR}/vtk-3d.vtk-plugin.${R2_LIBEXT}"
 }
 
 R2PM_END
