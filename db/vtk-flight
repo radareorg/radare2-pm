@@ -1,0 +1,21 @@
+R2PM_BEGIN
+
+R2PM_GIT "https://github.com/trufae/v3d"
+R2PM_DESC "V3D flight simulator in a VTK terminal window"
+R2PM_DEPS vtk
+
+R2PM_INSTALL() {
+	${MAKE} build/vtk-flight VTK_DIR="${R2PM_GITDIR}/vtk" || exit 1
+	vtk_flight_dir="${R2PM_LIBDIR}/vtk-flight"
+	mkdir -p "${vtk_flight_dir}" "${R2PM_BINDIR}" || exit 1
+	install -m 755 build/vtk-flight build/flight "${vtk_flight_dir}/" || exit 1
+	ln -sf "${vtk_flight_dir}/vtk-flight" "${R2PM_BINDIR}/vtk-flight" || exit 1
+}
+
+R2PM_UNINSTALL() {
+	vtk_flight_dir="${R2PM_LIBDIR}/vtk-flight"
+	rm -f "${R2PM_BINDIR}/vtk-flight" "${vtk_flight_dir}/vtk-flight" "${vtk_flight_dir}/flight" || exit 1
+	rmdir "${vtk_flight_dir}" 2>/dev/null || true
+}
+
+R2PM_END

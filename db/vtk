@@ -12,7 +12,10 @@ R2PM_INSTALL() {
 }
 
 R2PM_UNINSTALL() {
-	rm -f "${R2PM_BINDIR}/"vtk-* "${R2PM_BINDIR}/"libvtk*
+	for vtk_app in calc clock desktop files paint slides spreadsheet word; do
+		rm -f "${R2PM_BINDIR}/vtk-${vtk_app}" || exit 1
+	done
+	rm -f "${R2PM_BINDIR}/"libvtk*
 }
 
 R2PM_END
