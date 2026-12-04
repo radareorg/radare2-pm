@@ -1,0 +1,18 @@
+R2PM_BEGIN
+
+R2PM_GIT "https://github.com/trufae/v3d"
+R2PM_DESC "VTK Tender, the terminal Blender"
+R2PM_DEPS vtk
+
+R2PM_INSTALL() {
+	${MAKE} vtk-tender || exit 1
+	install -m 755 build/vtk-tender "build/vtk-tender.vtk-plugin.${R2_LIBEXT}" "${R2PM_BINDIR}/" || exit 1
+	install -m 644 build/vtk-tender.vtk-app "${R2PM_BINDIR}/"
+}
+
+R2PM_UNINSTALL() {
+	rm -f "${R2PM_BINDIR}/vtk-tender" "${R2PM_BINDIR}/vtk-tender.vtk-app" \
+		"${R2PM_BINDIR}/vtk-tender.vtk-plugin.${R2_LIBEXT}"
+}
+
+R2PM_END
