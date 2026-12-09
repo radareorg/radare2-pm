@@ -1,0 +1,18 @@
+R2PM_BEGIN
+
+R2PM_GIT "https://github.com/sai2fast/zword"
+R2PM_DESC "Fast decompiler and reverse engineering engine (needs Rust 1.98)"
+R2PM_NEEDS "rustc cargo"
+R2PM_PLATFORMS "linux darwin"
+
+R2PM_INSTALL() {
+	cargo build --release --locked --bin zword --bin zword-mcp || exit 1
+	mkdir -p "${R2PM_BINDIR}" || exit 1
+	cp -f target/release/zword target/release/zword-mcp "${R2PM_BINDIR}/" || exit 1
+}
+
+R2PM_UNINSTALL() {
+	rm -f "${R2PM_BINDIR}/zword" "${R2PM_BINDIR}/zword-mcp"
+}
+
+R2PM_END
