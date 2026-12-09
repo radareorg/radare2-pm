@@ -1,0 +1,19 @@
+R2PM_BEGIN
+
+R2PM_GIT "https://github.com/radareorg/radare2-extras"
+R2PM_DESC "zword decompiler integration for radare2 (pdw)"
+R2PM_NEEDS "cc make pkg-config"
+R2PM_DEPS zword
+R2PM_PLATFORMS "linux darwin"
+
+R2PM_INSTALL() {
+	${MAKE} -C r2zword clean || exit 1
+	${MAKE} -C r2zword || exit 1
+	${R2PM_SUDO} ${MAKE} -C r2zword install R2PM_PLUGDIR="${R2PM_PLUGDIR}" || exit 1
+}
+
+R2PM_UNINSTALL() {
+	${R2PM_SUDO} rm -f "${R2PM_PLUGDIR}/core_r2zword.${R2_LIBEXT}" || exit 1
+}
+
+R2PM_END
