@@ -1,15 +1,50 @@
 R2PM_BEGIN
 
-R2PM_DESC "rev.ng decompiler"
+R2PM_GIT "https://github.com/radareorg/radare2-extras"
+R2PM_DESC "rev.ng decompiler CLI"
+R2PM_PLATFORMS "linux darwin"
+
+R2PM_DOC <<EOF
+Linux x86-64 uses the native rev.ng distribution. Other Linux hosts and
+macOS use the revng/revng linux/amd64 image and require a running Docker engine.
+
+CLI: r2pm -r revng --help
+With Docker, run the CLI from the directory containing your inputs and
+use paths relative to that directory.
+
+Install r2revng for the radare2 plugin.
+EOF
 
 R2PM_INSTALL() {
-	cd "${R2PM_GITDIR}"
-	curl -L -s https://rev.ng/downloads/revng-distributable/master/install.sh | bash
-	ln -fs "${PWD}/revng/revng" "${R2PM_BINDIR}/revng"
+	# The old package unpacked the distribution where r2pm now clones the source.
+	if [ ! -e .git ] && [ ! -f r2revng/install.sh ]; then
+		case "${R2PM_OFFLINE:-0}" in
+		1|true|yes) R2PM_FAIL "Migrating the previous rev.ng installation requires the source checkout" ;;
+		esac
+		checkout="${R2PM_GITDIR}/revng"
+		legacy="${R2PM_GITDIR}/revng-distribution"
+		[ ! -e "$legacy" ] || R2PM_FAIL "The rev.ng distribution path already exists: $legacy"
+		stage=$(mktemp -d "${R2PM_GITDIR}/.revng.XXXXXXXX") || exit 1
+		trap 'rm -rf "$stage"' 0
+		trap 'exit 1' HUP INT TERM
+		git clone --depth 1 https://github.com/radareorg/radare2-extras "$stage/source" || exit 1
+		[ -f "$stage/source/r2revng/install.sh" ] || R2PM_FAIL "The source checkout lacks the rev.ng installer"
+		mv "$checkout" "$legacy" || exit 1
+		if ! mv "$stage/source" "$checkout"; then
+			mv "$legacy" "$checkout"
+			exit 1
+		fi
+		cd "$checkout" || exit 1
+	fi
+	sh r2revng/install.sh
 }
 
 R2PM_UNINSTALL() {
-	rm -rf revng
+	rm -f "${R2PM_BINDIR}/revng" || exit 1
+	rm -rf "${R2PM_LIBDIR}/revng" "${R2PM_GITDIR}/revng-distribution" || exit 1
+	if [ -f "${R2PM_GITDIR}/revng/environment" ] && [ ! -e "${R2PM_GITDIR}/revng/.git" ]; then
+		rm -rf "${R2PM_GITDIR}/revng" || exit 1
+	fi
 }
 
 R2PM_END
