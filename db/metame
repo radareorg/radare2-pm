@@ -1,0 +1,37 @@
+R2PM_BEGIN
+
+R2PM_GIT "https://github.com/a0rtega/metame"
+R2PM_DESC "Metamorphic code engine for arbitrary executables"
+R2PM_NEEDS "python3 cmake"
+R2PM_PLATFORMS "linux darwin"
+
+R2PM_DOC="
+metame rewrites x86 and x86_64 instructions into semantically equivalent
+sequences and patches them into the input binary. radare2 is used for
+parsing and analysis, so it must be available in PATH.
+
+$ metame -i original.exe -o mutated.exe
+$ metame -i original.exe -o mutated.exe -d -f
+"
+
+R2PM_INSTALL() {
+	venv="${R2PM_PREFIX}/lib/metame"
+	python3 -m venv "${venv}" || R2PM_FAIL "creating virtualenv"
+	"${venv}/bin/python" -m pip install --upgrade pip setuptools wheel || R2PM_FAIL "updating pip"
+	"${venv}/bin/python" -m pip install --upgrade . || R2PM_FAIL "installing metame"
+	# PyPI only provides x86 keystone wheels and the sdist fails with CMake >= 4
+	if ! "${venv}/bin/python" -c "import keystone" 2>/dev/null; then
+		"${venv}/bin/python" -m pip install --force-reinstall --no-deps \
+			"git+https://github.com/keystone-engine/keystone#subdirectory=bindings/python" \
+			|| R2PM_FAIL "installing keystone-engine"
+	fi
+	mkdir -p "${R2PM_BINDIR}" || exit 1
+	ln -fs "${venv}/bin/metame" "${R2PM_BINDIR}/metame" || exit 1
+}
+
+R2PM_UNINSTALL() {
+	rm -f "${R2PM_BINDIR}/metame"
+	rm -rf "${R2PM_PREFIX}/lib/metame"
+}
+
+R2PM_END
