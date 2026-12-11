@@ -1,0 +1,19 @@
+R2PM_BEGIN
+
+R2PM_GIT https://github.com/vlang/decomp
+R2PM_DESC "V decompiler for x86-64 and ARM64 in radare2 (pd:vd)"
+R2PM_NEEDS "cc make pkg-config"
+R2PM_DEPS v
+R2PM_PLATFORMS "linux darwin"
+
+R2PM_INSTALL() {
+	${MAKE:-make} -B radare2 V="${R2PM_GITDIR}/v/v" || exit 1
+	${R2PM_SUDO} install -d "${R2PM_PLUGDIR}" || exit 1
+	${R2PM_SUDO} install -m 755 "bin/core_vd.${R2_LIBEXT}" "${R2PM_PLUGDIR}/" || exit 1
+}
+
+R2PM_UNINSTALL() {
+	${R2PM_SUDO} rm -f "${R2PM_PLUGDIR}/core_vd.${R2_LIBEXT}" || exit 1
+}
+
+R2PM_END
