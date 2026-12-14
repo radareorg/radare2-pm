@@ -1,0 +1,81 @@
+R2PM_BEGIN
+
+R2PM_GIT "https://github.com/trufae/r2rea"
+R2PM_DESC "REA fork for local analysis with radare2 (CLI and MCP)"
+R2PM_PLATFORMS "linux darwin"
+R2PM_NEEDS "node npm"
+
+R2PM_DOC="Source builds require Node.js 22.15 or newer.
+R2REA_VERSION overrides the release used by -b."
+
+R2PM_BINSTALL() {
+	[ "${R2PM_OFFLINE:-0}" != 1 ] || R2PM_FAIL "Cannot download r2rea in offline mode"
+	command -v curl >/dev/null 2>&1 || R2PM_FAIL "r2rea binary installation requires curl"
+
+	# 0.1.2 has no published archives; 0.1.0 is the newest release with assets.
+	r2rea_version="${R2REA_VERSION:-0.1.0}"
+	case "${R2PM_OS}-${R2PM_ARCH}-${R2PM_BITS}" in
+	darwin-arm-64) r2rea_host="darwin-arm64" ;;
+	darwin-x86-64) r2rea_host="darwin-x64" ;;
+	linux-x86-64) r2rea_host="linux-x64" ;;
+	linux-arm-64) r2rea_host="linux-arm64" ;;
+	*) R2PM_FAIL "No r2rea binary release for ${R2PM_TRIPLET}; re-run without -b" ;;
+	esac
+
+	r2rea_asset="r2rea-${r2rea_version}-${r2rea_host}.tar.gz"
+	workdir=$(mktemp -d) || R2PM_FAIL "Cannot create temporary directory"
+	trap 'rm -rf "$workdir"' 0
+	curl -fsSL --retry 3 -o "$workdir/$r2rea_asset" \
+		"https://github.com/trufae/r2rea/releases/download/${r2rea_version}/${r2rea_asset}" \
+		|| R2PM_FAIL "No r2rea ${r2rea_version} binary for ${R2PM_TRIPLET}; re-run without -b"
+	tar xzf "$workdir/$r2rea_asset" -C "$workdir" || R2PM_FAIL "Cannot extract r2rea"
+
+	r2rea_src="$workdir/r2rea-${r2rea_version}-${r2rea_host}"
+	[ -x "$r2rea_src/r2rea" ] || R2PM_FAIL "r2rea archive does not contain the r2rea launcher"
+
+	r2rea_libexec="${R2PM_PREFIX}/libexec/r2rea"
+	${R2PM_SUDO} rm -rf "$r2rea_libexec" || R2PM_FAIL "Cannot remove old r2rea files"
+	${R2PM_SUDO} mkdir -p "${R2PM_PREFIX}/libexec" || R2PM_FAIL "Cannot create libexec directory"
+	${R2PM_SUDO} cp -R "$r2rea_src" "$r2rea_libexec" || R2PM_FAIL "Cannot install r2rea files"
+
+	printf '#!/bin/sh\nexec "%s/r2rea" "$@"\n' "$r2rea_libexec" > "$workdir/r2rea-launcher" \
+		|| R2PM_FAIL "Cannot create r2rea launcher"
+	chmod +x "$workdir/r2rea-launcher" || R2PM_FAIL "Cannot make r2rea launcher executable"
+	${R2PM_SUDO} mkdir -p "${R2PM_BINDIR}" || R2PM_FAIL "Cannot create ${R2PM_BINDIR}"
+	${R2PM_SUDO} cp -f "$workdir/r2rea-launcher" "${R2PM_BINDIR}/r2rea" \
+		|| R2PM_FAIL "Cannot install r2rea launcher"
+	${R2PM_SUDO} chmod 755 "${R2PM_BINDIR}/r2rea"
+}
+
+R2PM_BUNINSTALL() {
+	${R2PM_SUDO} rm -f "${R2PM_BINDIR}/r2rea"
+	${R2PM_SUDO} rm -rf "${R2PM_PREFIX}/libexec/r2rea"
+}
+
+R2PM_INSTALL() {
+	command -v node >/dev/null 2>&1 || R2PM_FAIL "r2rea requires Node.js 22.15 or newer"
+	command -v npm >/dev/null 2>&1 || R2PM_FAIL "r2rea requires npm"
+	node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>22||(a===22&&b>=15)?0:1)' \
+		|| R2PM_FAIL "r2rea requires Node.js 22.15 or newer"
+
+	npm ci || R2PM_FAIL "npm ci failed"
+	npm run build:cached || R2PM_FAIL "r2rea build failed"
+
+	${R2PM_SUDO} rm -rf "${R2PM_PREFIX}/libexec/r2rea"
+	r2rea_launcher=$(mktemp "${TMPDIR:-/tmp}/r2rea.XXXXXX") || R2PM_FAIL "Cannot create temporary file"
+	trap 'rm -f "$r2rea_launcher"' 0
+	printf '#!/bin/sh\nexec node "%s/scripts/rea.mjs" "$@"\n' "$PWD" > "$r2rea_launcher" \
+		|| R2PM_FAIL "Cannot create r2rea launcher"
+	chmod +x "$r2rea_launcher" || R2PM_FAIL "Cannot make r2rea launcher executable"
+	${R2PM_SUDO} mkdir -p "${R2PM_BINDIR}" || R2PM_FAIL "Cannot create ${R2PM_BINDIR}"
+	${R2PM_SUDO} cp -f "$r2rea_launcher" "${R2PM_BINDIR}/r2rea" \
+		|| R2PM_FAIL "Cannot install r2rea launcher"
+	${R2PM_SUDO} chmod 755 "${R2PM_BINDIR}/r2rea"
+}
+
+R2PM_UNINSTALL() {
+	${R2PM_SUDO} rm -f "${R2PM_BINDIR}/r2rea"
+	${R2PM_SUDO} rm -rf "${R2PM_PREFIX}/libexec/r2rea"
+}
+
+R2PM_END
