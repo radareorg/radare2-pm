@@ -1,0 +1,30 @@
+R2PM_BEGIN
+
+R2PM_GIT "https://github.com/crowell/ADI"
+R2PM_DESC "SwiftUI disassembly and decompilation GUI for radare2"
+R2PM_PLATFORMS "darwin"
+R2PM_NEEDS "make swift xcrun codesign"
+
+R2PM_DOC="
+Requires macOS 14 or later and full Xcode 26 or later.
+Install r2ghidra or Kuna for pseudocode.
+
+$ r2pm -r adi [file]
+"
+
+R2PM_INSTALL() {
+	[ "${R2PM_OS}" = darwin ] || R2PM_FAIL "The adi package requires macOS"
+	app="${R2PM_PREFIX:?}/Applications/ADI.app"
+	${MAKE} app APP="$app" || exit 1
+	mkdir -p "${R2PM_BINDIR}" || exit 1
+	# Launch inside the bundle so macOS can locate its resources.
+	printf '#!/bin/sh\nexec "%s/Contents/MacOS/ADI" "$@"\n' "$app" > .build/adi-launcher || exit 1
+	install -m 755 .build/adi-launcher "${R2PM_BINDIR}/adi" || exit 1
+}
+
+R2PM_UNINSTALL() {
+	rm -f "${R2PM_BINDIR}/adi" || exit 1
+	rm -rf "${R2PM_PREFIX:?}/Applications/ADI.app"
+}
+
+R2PM_END
