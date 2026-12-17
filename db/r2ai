@@ -37,7 +37,7 @@ R2PM_BUNINSTALL_WINDOWS() {
 }
 
 R2PM_INSTALL() {
-	make -C src
+	make -C src all || exit 1
 	make -C src user-install
 }
 
