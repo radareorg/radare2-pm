@@ -1,8 +1,10 @@
 R2PM_BEGIN
 
-R2PM_GIT "https://github.com/radareorg/r2ghidra"
 R2PM_DESC "Ghidra Sleigh processors for r2ghidra"
 R2PM_NEEDS "unzip"
+
+# Keep in sync with R2G_VERSION below and R2PM_REQUIRES in r2ghidra
+R2PM_PKG_VERSION 6.2.6
 
 # Also requires curl or wget
 
@@ -15,54 +17,40 @@ R2PM_UNINSTALL_WINDOWS() {
 }
 
 R2PM_INSTALL() {
-	export USE_BIN=1
-	export R2G_VERSION=6.1.4
-	if [ "$USE_BIN" = 1 ]; then
-		if [ "${GLOBAL}" = 1 ]; then
-			${SUDO} mkdir -p $(r2 -HR2_LIBR_PLUGINS)
-			cd $(r2 -HR2_LIBR_PLUGINS) || return 1
-		else
-			mkdir -p "$(r2 -HR2_USER_PLUGINS)"
-			cd "$(r2 -HR2_USER_PLUGINS)" || return 1
-			SUDO=''
-		fi
-
-		DURL="https://github.com/radareorg/r2ghidra/releases/download/${R2G_VERSION}/r2ghidra_sleigh-${R2G_VERSION}.zip"
-		echo "Downloading $DURL"
-		${SUDO} wget --help > /dev/null 2>&1
-		if [ $? = 0 ]; then
-			${SUDO} wget -c "${DURL}" || return 1
-		else
-			${SUDO} curl -Lo "r2ghidra_sleigh-${R2G_VERSION}.zip" "${DURL}"
-		fi
-		${SUDO} unzip -o r2ghidra_sleigh-${R2G_VERSION}.zip || return 1
-		${SUDO} rm -rf r2ghidra_sleigh
-		${SUDO} mv r2ghidra_sleigh-${R2G_VERSION} r2ghidra_sleigh
-		SUDO=sudo
+	R2G_VERSION=6.2.6
+	if [ "${GLOBAL}" = 1 ]; then
+		PLUGDIR="$(r2 -HR2_LIBR_PLUGINS)"
 	else
-		rm -rf ghidra/ghidra/Ghidra
-		rm -rf build # clean build
-		./preconfigure || return 1
-		./configure --prefix=`r2 -H R2_PREFIX` || return 1
-		${MAKE} -j1
-		if [ "${GLOBAL}" = 1 ]; then
-			${SUDO} ${MAKE} -C ghidra install
-		else
-			${MAKE} -C ghidra user-install
-		fi
+		PLUGDIR="$(r2 -HR2_USER_PLUGINS)"
+		SUDO=''
 	fi
+	[ -n "${PLUGDIR}" ] || R2PM_FAIL "Cannot find the plugins directory"
+	NAME="r2ghidra_sleigh-${R2G_VERSION}"
+	DURL="https://github.com/radareorg/r2ghidra/releases/download/${R2G_VERSION}/${NAME}.zip"
+	WORKDIR="$(mktemp -d)" || exit 1
+	trap 'rm -rf "${WORKDIR}"' EXIT
+	echo "Downloading ${DURL}"
+	if command -v curl > /dev/null 2>&1; then
+		curl -fsSL -o "${WORKDIR}/sleigh.zip" "${DURL}" || R2PM_FAIL "Cannot download ${DURL}"
+	else
+		wget -qO "${WORKDIR}/sleigh.zip" "${DURL}" || R2PM_FAIL "Cannot download ${DURL}"
+	fi
+	unzip -qo "${WORKDIR}/sleigh.zip" -d "${WORKDIR}" || R2PM_FAIL "Cannot extract ${NAME}.zip"
+	[ -d "${WORKDIR}/${NAME}" ] || R2PM_FAIL "Unexpected contents in ${NAME}.zip"
+	${SUDO} mkdir -p "${PLUGDIR}" || exit 1
+	${SUDO} rm -rf "${PLUGDIR}/r2ghidra_sleigh"
+	${SUDO} cp -Rf "${WORKDIR}/${NAME}" "${PLUGDIR}/r2ghidra_sleigh" || exit 1
 }
 
 R2PM_UNINSTALL() {
-	if [ "$USE_BIN" = 1 ]; then
-		rm -rf ~/.local/share/radare2/plugins/r2ghidra_sleigh*
+	if [ "${GLOBAL}" = 1 ]; then
+		PLUGDIR="$(r2 -HR2_LIBR_PLUGINS)"
 	else
-		if [ "${GLOBAL}" = 1 ]; then
-			${SUDO} ${MAKE} -C ghidra uninstall
-		else
-			${MAKE} -C ghidra user-uninstall
-		fi
+		PLUGDIR="$(r2 -HR2_USER_PLUGINS)"
+		SUDO=''
 	fi
+	[ -n "${PLUGDIR}" ] || exit 1
+	${SUDO} rm -rf "${PLUGDIR}/r2ghidra_sleigh"
 }
 
 R2PM_END
