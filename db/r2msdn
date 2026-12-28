@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/securisec/r2msdn"
 R2PM_DESC "Annotate PE/COFF Windows function arguments for radare2"
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Plugin"
 
 R2PM_DOC="
 usage: $r2msdn [-h] [-v] [-i INFO]

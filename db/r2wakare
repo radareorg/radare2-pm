@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/SiD3W4y/r2wakare"
 R2PM_DESC "Wakare trace integration for radare2"
+R2PM_CATEGORY "Debugging"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	${MAKE}

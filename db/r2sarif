@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/radareorg/r2sarif"
 R2PM_DESC "Import and export SARIF documents into radare2"
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	${MAKE} user-install

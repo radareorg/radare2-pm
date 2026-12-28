@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/MaskRay/r2cLEMENCy"
 R2PM_DESC "Radare2 plugin for cLEMENCy architecture"
+R2PM_CATEGORY "Architectures"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	#./configure --prefix="${R2PM_PREFIX}" || exit 1

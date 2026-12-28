@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/crowell/ADI"
 R2PM_DESC "SwiftUI disassembly and decompilation GUI for radare2"
+R2PM_CATEGORY "Interfaces"
+R2PM_TYPE "Program"
 R2PM_PLATFORMS "darwin"
 R2PM_NEEDS "make swift xcrun codesign"
 

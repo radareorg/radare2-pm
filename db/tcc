@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "http://repo.or.cz/tinycc"
 R2PM_DESC "TinyCC compiler"
+R2PM_CATEGORY "Languages"
+R2PM_TYPE "Program"
 
 # if installation fails, just strace it, probably this will fix:
 # cp -f /usr/lib/crt* /usr/lib64//

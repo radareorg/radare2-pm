@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/VirusTotal/yara"
 R2PM_DESC "Install YARA command-line tool and library from git"
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Program"
 
 # TODO: fix windows and global installations (r2pm -g keeps installing in the home)
 

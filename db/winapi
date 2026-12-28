@@ -1,6 +1,8 @@
 R2PM_BEGIN
 
 R2PM_DESC "Get info about Windows functions"
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Plugin"
 
 BINDIR="${R2PM_PLUGDIR}/../bin"
 

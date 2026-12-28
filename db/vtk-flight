@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/trufae/v3d"
 R2PM_DESC "V3D flight simulator for VTK"
+R2PM_CATEGORY "Interfaces"
+R2PM_TYPE "Program"
 R2PM_DEPS vtk
 
 R2PM_INSTALL() {

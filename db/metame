@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/a0rtega/metame"
 R2PM_DESC "Metamorphic code engine for arbitrary executables"
+R2PM_CATEGORY "Tools"
+R2PM_TYPE "Program"
 R2PM_NEEDS "python3 cmake"
 R2PM_PLATFORMS "linux darwin"
 

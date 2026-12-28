@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT https://github.com/vlang/decomp
 R2PM_DESC "V decompiler for x86-64 and ARM64 in radare2 (pd:vd)"
+R2PM_CATEGORY "Decompilers"
+R2PM_TYPE "Plugin"
 R2PM_NEEDS "cc make pkg-config"
 R2PM_DEPS v
 R2PM_PLATFORMS "linux darwin"

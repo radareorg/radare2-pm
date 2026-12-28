@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/mrmacete/r2scripts"
 R2PM_DESC "Burn asm.emu results into comments (MIPS oriented)"
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	mkdir -p "${R2PM_ETCD}" || exit 1

@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/kp1tal/r2discord"
 R2PM_DESC "Discord Rich Presence for radare2"
+R2PM_CATEGORY "Extensions"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	${MAKE} clean

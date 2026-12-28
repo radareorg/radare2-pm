@@ -1,6 +1,8 @@
 R2PM_BEGIN
 
 R2PM_DESC "Ghidra Sleigh processors for r2ghidra"
+R2PM_CATEGORY "Architectures"
+R2PM_TYPE "Other"
 R2PM_NEEDS "unzip"
 
 # Keep in sync with R2G_VERSION below and R2PM_REQUIRES in r2ghidra

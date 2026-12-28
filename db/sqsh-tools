@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_TGZ https://github.com/Gottox/sqsh-tools/releases/download/v1.4.0/sqsh-tools-1.4.0.tar.gz
 R2PM_DESC "SquashFS utilities"
+R2PM_CATEGORY "Tools"
+R2PM_TYPE "Program"
 
 R2PM_NEEDS "gcc meson ninja"
 

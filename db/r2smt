@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/seifreed/r2SMT"
 R2PM_DESC "SMT-assisted opaque-predicate deobfuscator for radare2 (MIT)"
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Plugin"
 R2PM_PLATFORMS "linux darwin windows"
 R2PM_NEEDS "rustc cargo make pkg-config cc"
 

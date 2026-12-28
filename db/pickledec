@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/swoops/r2pickledec"
 R2PM_DESC "Pickle decompiler for radare2"
+R2PM_CATEGORY "Decompilers"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	${MAKE} -C src

@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/trufae/mai"
 R2PM_DESC "Integrate Mai with Vim"
+R2PM_CATEGORY "Tools"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	${MAKE} -C vim install

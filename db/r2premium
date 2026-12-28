@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/condret/r2premium"
 R2PM_DESC "Fortune package for premium radare2 experience"
+R2PM_CATEGORY "Tools"
+R2PM_TYPE "Other"
 
 R2PM_INSTALL() {
         make all install || exit 1

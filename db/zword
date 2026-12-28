@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/sai2fast/zword"
 R2PM_DESC "Fast decompiler and reverse engineering engine (needs Rust 1.98)"
+R2PM_CATEGORY "Decompilers"
+R2PM_TYPE "Program"
 R2PM_NEEDS "rustc cargo"
 R2PM_PLATFORMS "linux darwin"
 

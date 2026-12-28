@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/condret/r2-libmc7"
 R2PM_DESC "MC7 bytecode disassembler for Siemens PLC"
+R2PM_CATEGORY "Architectures"
+R2PM_TYPE "Program"
 BINDIR="${R2PM_BINDIR}"
 
 R2PM_INSTALL() {

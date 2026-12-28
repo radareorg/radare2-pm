@@ -1,6 +1,8 @@
 R2PM_BEGIN
 
 R2PM_DESC "Official radare2 conference"
+R2PM_CATEGORY "Tools"
+R2PM_TYPE "Other"
 
 R2PM_INSTALL() {
 	R2CON_LINK="https://radare.org/con/"

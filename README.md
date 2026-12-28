@@ -22,6 +22,21 @@ export R2PM_DBDIR="$PWD/db"
 # export R2PM_USRDIR="/path/to/usr/dir"
 ```
 
+## Package classification
+
+Put one category and one type after `R2PM_DESC`. For example, r2yara uses
+
+```sh
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Plugin"
+```
+
+Choose the category by the package's main purpose. The type describes what
+gets installed. See `man r2pm` for the allowed names. Run
+`R2PM_DBDIR="$PWD/db" r2pm -Asj` to check the database. Invalid or repeated
+values produce warnings. Missing types default to `Other`. Search results
+omit the category when none is declared.
+
 ## Windows hooks
 
 Windows install and uninstall hooks use native batch syntax. Stop explicitly

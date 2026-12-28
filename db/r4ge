@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/gast04/r4ge"
 R2PM_DESC "Another r2-angr plugin"
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	pip install -r requirements.txt

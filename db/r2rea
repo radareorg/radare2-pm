@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT "https://github.com/trufae/r2rea"
 R2PM_DESC "REA fork for local analysis with radare2 (CLI and MCP)"
+R2PM_CATEGORY "Analysis"
+R2PM_TYPE "Program"
 R2PM_PLATFORMS "linux darwin"
 R2PM_NEEDS "node npm"
 

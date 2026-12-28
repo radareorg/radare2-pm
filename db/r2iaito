@@ -2,6 +2,8 @@ R2PM_BEGIN
 
 R2PM_GIT https://github.com/radareorg/iaito
 R2PM_DESC "Plugin to launch iaito reusing current radare2 session"
+R2PM_CATEGORY "Interfaces"
+R2PM_TYPE "Plugin"
 
 R2PM_INSTALL() {
 	./configure && make 
